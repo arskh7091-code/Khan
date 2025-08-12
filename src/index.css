@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply h-full overflow-hidden;
+  }
+  
+  #root {
+    @apply h-full;
+  }
+}
+
+@layer components {
+  .emotion-chip {
+    @apply px-4 py-3 rounded-full text-sm font-medium transition-all duration-200 min-h-[44px] flex items-center justify-center;
+  }
+  
+  .emotion-chip:active {
+    @apply scale-95;
+  }
+  
+  .floating-button {
+    @apply fixed bottom-6 right-6 bg-indigo-600 text-white rounded-full shadow-lg transition-all duration-300 z-50;
+  }
+  
+  .floating-button:active {
+    @apply scale-95;
+  }
+  
+  .bottom-sheet {
+    @apply fixed inset-x-0 bottom-0 bg-white rounded-t-3xl shadow-2xl transform transition-transform duration-300 z-40;
+  }
+  
+  .bottom-sheet.open {
+    @apply translate-y-0;
+  }
+  
+  .bottom-sheet.closed {
+    @apply translate-y-full;
+  }
+}
+
+/* Loading animation */
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-bg {
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+/* Leaflet overrides for mobile */
+.leaflet-container {
+  @apply h-full w-full;
+}
+
+.leaflet-control-container {
+  @apply pointer-events-none;
+}
+
+.leaflet-control {
+  @apply pointer-events-auto;
+}
+
+/* Touch-friendly controls */
+.leaflet-control-zoom a {
+  @apply w-12 h-12 text-lg;
+}
+
+/* Custom scrollbar for bottom sheet */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
